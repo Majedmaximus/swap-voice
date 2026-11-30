@@ -45,6 +45,8 @@ public class MainActivity extends Activity {
     private static final String PREFS = "voiceswap";
     private static final String KEY_URL = "server_url";
     private static final int PURPLE = Color.rgb(108, 60, 230);
+    private static final String COLAB_URL =
+            "https://colab.research.google.com/github/Majedmaximus/swap-voice/blob/main/voice_swap_colab.ipynb";
 
     private WebView web;
     private ProgressBar progress;
@@ -66,17 +68,22 @@ public class MainActivity extends Activity {
         bar.setGravity(Gravity.CENTER_VERTICAL);
         bar.setPadding(dp(16), dp(8), dp(8), dp(8));
         TextView title = new TextView(this);
-        title.setText("🎤 Voice Swap 2.0");
+        title.setText("🎤 Voice Swap");
         title.setTextColor(Color.WHITE);
         title.setTextSize(20);
         bar.addView(title, new LinearLayout.LayoutParams(0,
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        Button start = smallButton("🚀 شغّل");
+        start.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { openColab(); }
+        });
+        bar.addView(start);
         Button reload = smallButton("⟳");
         reload.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { web.reload(); }
         });
         bar.addView(reload);
-        Button settings = smallButton("⚙ السيرفر");
+        Button settings = smallButton("⚙");
         settings.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { askServer(); }
         });
@@ -275,28 +282,35 @@ public class MainActivity extends Activity {
                 .show();
     }
 
+    private void openColab() {
+        toast("شغّل الخلية الأولى 🚀، وانسخ رابط gradio.live، وارجع هون");
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(COLAB_URL)));
+        } catch (Exception e) {
+            toast("ما في متصفح");
+        }
+    }
+
     private void showWelcome() {
         web.loadDataWithBaseURL(null, page(
-                "<h2>أهلاً 👋 Voice Swap 2.0</h2>"
-                + "<ol><li>افتح دفتر Colab وشغّل الخلايا</li>"
-                + "<li>انسخ الرابط اللي بيخلص بـ <b>gradio.live</b></li>"
-                + "<li>ارجع للتطبيق، وهو بيلقط الرابط لحاله</li></ol>"
-                + "<h3>الجديد ✨</h3><ul>"
-                + "<li>الكورال كمان بيتحوّل للصوت الجديد</li>"
-                + "<li>حروف س/ش أطبيعي، وطنين أقل بين الكلمات</li>"
-                + "<li>صدى تلقائي متل الأغنية الأصلية</li>"
-                + "<li>تصحيح قفزات الأوكتاف، مع الحفاظ على العُرَب</li>"
-                + "<li>الشاشة ما بتطفي وقت التحويل</li>"
-                + "<li>بيلقط رابط السيرفر من النسخ لحاله</li></ul>"
-                + "<p style='color:#888'>⚠️ استخدم دفتر Colab الجديد، القديم ما بيشتغل.</p>"),
+                "<h2>أهلاً 👋 Voice Swap 3.0</h2>"
+                + "<h3>3 خطوات وبتشتغل (ببلاش):</h3>"
+                + "<ol><li>اكبس <b>🚀 شغّل</b> فوق، وبيفتحلك Colab</li>"
+                + "<li>بـ Colab: <b>Runtime ← Change runtime type ← T4 GPU</b>، وبعدين ▶️ على الخلية الأولى</li>"
+                + "<li>لما يطلع رابط <b>gradio.live</b> انسخه وارجع هون. التطبيق بيلقطه لحاله</li></ol>"
+                + "<p>💡 أول مرة بياخد 5-10 دقايق. خلّي صفحة Colab مفتوحة طول ما انت شغّال.</p>"
+                + "<h3>بالتطبيق:</h3><ul>"
+                + "<li>ارفع الأغنية وموديل الصوت (.pth)، واكبس حوّل</li>"
+                + "<li>النتيجة: الأغنية كاملة مع الموسيقى، بتنزل بمجلد Download</li></ul>"
+                + "<p style='color:#888'>استخدم صوتك أو صوت حدا موافق. النتيجة فيها علامة AI.</p>"),
                 "text/html", "utf-8", null);
     }
 
     private void showOffline() {
         web.loadDataWithBaseURL(null, page(
                 "<h2>😕 السيرفر مش شغّال</h2>"
-                + "<p>رابط Colab بيتغيّر كل مرة بتشغّله، أو بيوقف بعد فترة.</p>"
-                + "<p>شغّل Colab من جديد، وخذ الرابط الجديد، واضغط <b>⚙ السيرفر</b>.</p>"),
+                + "<p>رابط Colab بيتغيّر كل مرة بتشغّله، وبيوقف إذا سكّرت صفحة Colab أو بعد كم ساعة.</p>"
+                + "<p>اكبس <b>🚀 شغّل</b> فوق، وشغّل الخلية الأولى، وانسخ الرابط الجديد وارجع هون.</p>"),
                 "text/html", "utf-8", null);
     }
 

@@ -2,7 +2,10 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Majedmaximus/swap-voice/blob/main/voice_swap_colab.ipynb)
 
-**أسهل طريقة:** اضغط الزر فوق، وبيفتح Colab مباشرة بآخر نسخة. ما في داعي ترفع ملفات.
+**أسهل طريقة (ببلاش):**
+1. نزّل التطبيق (تحت) وافتحه، واكبس **🚀 شغّل**، وبيفتحلك Colab
+2. بـ Colab: **Runtime ← Change runtime type ← T4 GPU**، وبعدين ▶️ على الخلية الأولى
+3. انسخ رابط `gradio.live` وارجع للتطبيق، وهو بيلقطه لحاله
 
 ## ⬇️ التنزيل
 - 📱 **تطبيق أندرويد:** [**تنزيل VoiceSwap.apk**](https://github.com/Majedmaximus/swap-voice/raw/main/VoiceSwap.apk). شغّل خلية "📱 شغّل السيرفر للتطبيق" بـ Colab، وانسخ رابط `gradio.live`، والتطبيق بيلقطه لحاله.
