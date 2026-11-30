@@ -5,9 +5,8 @@
 **أسهل طريقة:** اضغط الزر فوق، وبيفتح Colab مباشرة بآخر نسخة. ما في داعي ترفع ملفات.
 
 ## ⬇️ التنزيل
-من صفحة [**Releases**](https://github.com/Majedmaximus/swap-voice/releases/latest):
-- 📱 **`VoiceSwap.apk`**: تطبيق أندرويد. شغّل خلية "📱 شغّل السيرفر للتطبيق" بـ Colab، وانسخ رابط `gradio.live`، والتطبيق بيلقطه لحاله.
-- 💻 **`voice-swap-windows.zip`**: نسخة ويندوز. فك الضغط، وشغّل `install.bat` مرة وحدة، وبعدين `start.bat`.
+- 📱 **تطبيق أندرويد:** [**تنزيل VoiceSwap.apk**](https://github.com/Majedmaximus/swap-voice/raw/main/VoiceSwap.apk). شغّل خلية "📱 شغّل السيرفر للتطبيق" بـ Colab، وانسخ رابط `gradio.live`، والتطبيق بيلقطه لحاله.
+- 💻 **ويندوز:** [**تنزيل البرنامج (ZIP)**](https://github.com/Majedmaximus/swap-voice/archive/refs/heads/main.zip). فك الضغط، وشغّل `install.bat` مرة وحدة، وبعدين `start.bat`.
 - ☁️ **Colab:** زر **Open in Colab** فوق، ما بيحتاج تنزيل.
 
 ## ⚖️ الاستخدام المسؤول
