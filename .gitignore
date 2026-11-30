@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+results/
+test-results/
+android/build/
+android/*.keystore
+voice-swap-app.zip
+*.pth
+*.index
