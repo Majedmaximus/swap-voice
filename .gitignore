@@ -7,3 +7,5 @@ android/*.keystore
 voice-swap-app.zip
 *.pth
 *.index
+android/VoiceSwap.apk
+android/*.idsig
